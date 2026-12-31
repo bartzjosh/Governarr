@@ -41,16 +41,30 @@ your own installation.
 
 ## Screenshots
 
+A look at Governarr in a responsive browser layout. These images were captured
+from the deployed v1.0.0 interface, which illustrates the core workflows available
+in the v1.0.1 public release. The aggregate metrics shown are sample readings
+from the deployment, not a benchmark. Screens were reviewed and framed to exclude
+private endpoints, credentials, account identities, media titles, and internal
+node names.
+
+| Dashboard overview | Application monitoring |
+| --- | --- |
+| [![Dashboard overview](docs/screenshots/overview.jpg)](docs/screenshots/overview.jpg) | [![Application monitoring cards](docs/screenshots/applications.jpg)](docs/screenshots/applications.jpg) |
+| Monitor worker recommendations, resource headroom, and workload activity. | Track queue health, application activity, and playback status. |
+
+| Worker scheduling | Action center |
+| --- | --- |
+| [![Weekly Tdarr worker schedule](docs/screenshots/worker-scheduling.jpg)](docs/screenshots/worker-scheduling.jpg) | [![Action center with read-only recommendations](docs/screenshots/action-center.jpg)](docs/screenshots/action-center.jpg) |
+| Preview weekly capacity windows and independently configure worker ceilings. | Review recommendations and scoped maintenance proposals before approving changes. |
+
 ### Secure sign-in
 
 ![Governarr secure sign-in screen](docs/screenshots/login.jpg)
 
-The sign-in screenshot shows the real interface with all credential fields blank.
-Overview and application monitoring screenshots will be added after they have been
-reviewed for private infrastructure information.
-
-A local documentation fixture is provided in [docs/demo_server.py](docs/demo_server.py)
-for generating synthetic telemetry previews without connecting to real services.
+For contributors creating new screenshots, the [local documentation fixture](docs/demo_server.py)
+provides synthetic telemetry without connecting to real services. Browse the
+[original screenshot files](docs/screenshots/).
 
 ## Quick start — Unraid
 
