@@ -1,0 +1,16 @@
+[Unit]
+Description=Governarr outbound monitoring agent
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=governarr-agent
+ExecStart=/usr/bin/python3 /opt/governarr-agent/governarr-agent.py --config /etc/governarr-agent/config.json
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target

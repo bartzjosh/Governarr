@@ -1,0 +1,14 @@
+{
+  "server": "",
+  "id": "SET_FROM_GOVERNARR",
+  "token": "SET_FROM_GOVERNARR",
+  "ca_file": "/etc/governarr-agent/ca.pem",
+  "interface": "eth0",
+  "disk": "",
+  "mount": "",
+  "interval": 30,
+  "docker_monitor": false,
+  "allow_restart": false,
+  "restart_allowlist": [],
+  "log_allowlist": []
+}

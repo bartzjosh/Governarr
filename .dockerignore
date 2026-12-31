@@ -1,0 +1,15 @@
+.env
+state/
+tests/
+__pycache__/
+*.sqlite*
+*.zip
+.git/
+.upgrade-backups/
+*.bak
+*.zip
+vault-key/
+credentials.vault
+*.key
+*.pem
+*.crt

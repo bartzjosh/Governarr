@@ -1,0 +1,33 @@
+# Example starting thresholds. Review your settings before enabling.
+# Prometheus displays alert state; notifications need separately configured Alertmanager/Grafana.
+groups:
+  - name: media-companion
+    rules:
+      - alert: MediaCompanionUnavailable
+        expr: up{job="media-companion"} == 0 or media_companion_snapshot_fresh{job="media-companion"} == 0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Media Companion telemetry unavailable"
+      - alert: MediaStorageSpaceLow
+        expr: media_companion_cache_free_gb{job="media-companion"} < 100 or media_companion_rackstation_free_gb{job="media-companion"} < 100
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Media storage free space under 100 GB"
+      - alert: MediaHostIOWaitHigh
+        expr: media_companion_io_wait_percent{job="media-companion"} >= 12
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Sustained Unraid I/O wait"
+      - alert: MediaServiceUnavailable
+        expr: media_companion_service_up{job="media-companion"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Media service telemetry unavailable"

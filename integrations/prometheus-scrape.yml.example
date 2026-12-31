@@ -1,0 +1,16 @@
+# Merge into an existing Prometheus config under global/scrape_configs.
+# Do not expose Prometheus or the companion to the internet.
+global:
+  scrape_interval: 30s
+rule_files:
+  - /etc/prometheus/media-companion-alerts.yml
+scrape_configs:
+  - job_name: media-companion
+    scheme: http
+    metrics_path: /metrics
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/media-companion.token
+    static_configs:
+      # Replace this intentionally non-resolving documentation host locally.
+      - targets: ["governarr.example.invalid:8788"]

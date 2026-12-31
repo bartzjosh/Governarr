@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Governarr</title><link rel="stylesheet" href="/style.css"><script defer src="/theme.js"></script><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/favicon.ico?v=1.0.1"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.0.1"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.0.1"></head>
+<body class="login-page">
+<main class="login-shell">
+  <aside class="login-identity">
+    <div class="brand"><img class="brand-mark" src="/governarr-icon.png" alt="" width="40" height="40"><span>Governarr</span></div>
+    <div class="login-heading"><h1>Your infrastructure,<br><span>in control.</span></h1><p>Monitor, automate and manage your servers, applications, storage and networks from one secure workspace.</p></div>
+    <div class="login-visual" aria-hidden="true"><div class="login-orbit orbit1"></div><div class="login-orbit orbit2"></div><div class="login-orbit orbit3"></div><img class="visual-core" src="/governarr-icon.png" alt="" width="62" height="62"><span class="orbit-dot dot1"></span><span class="orbit-dot dot2"></span><span class="orbit-dot dot3"></span></div>
+    <p class="login-foot">Local network · Private telemetry</p>
+  </aside>
+  <section class="login-form-panel">
+    <div class="login-form">
+      <h2>Sign in</h2><p>Use your Governarr credentials.</p>
+      <form action="/login" method="post">
+        <input type="hidden" name="csrf" value="{{LOGIN_CSRF}}">
+        <label for="username">Username</label><input id="username" name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" autofocus>
+        <label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password">
+        <label for="otp">Authenticator code (if enabled)</label><input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><label class="login-remember"><input type="checkbox" name="remember" value="yes"> Remember me for 7 days</label><a href="/forgot-password" class="login-recovery" {{RESET_VISIBILITY}}>Forgot password?</a><p class="login-error" role="alert">{{LOGIN_MESSAGE}}</p>
+        <button class="primary-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form><form action="/login/plex/start" method="post" {{PLEX_LOGIN_VISIBILITY}}><input type="hidden" name="csrf" value="{{LOGIN_CSRF}}"><label class="login-remember"><input type="checkbox" name="remember" value="yes"> Remember Plex sign-in for 7 days</label><button class="secondary-button login-plex" type="submit">Sign in with Plex</button></form>
+      <form action="/login/oidc/start" method="post" {{OIDC_VISIBILITY}}><input type="hidden" name="csrf" value="{{LOGIN_CSRF}}"><button class="secondary-button login-plex" type="submit">Sign in with your identity provider</button></form><p class="login-local">Access is intended for your trusted local network.</p>
+    </div>
+  </section>
+</main>
+</body></html>

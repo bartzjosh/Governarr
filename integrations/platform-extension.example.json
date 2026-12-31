@@ -1,0 +1,1 @@
+{"name":"NAS pressure","metric":"agent.rackstation_host.disk_busy_percent","description":"RackStation sampled disk usage","dashboard":true,"rule":{"name":"NAS busy","groups":[[{"metric":"agent.rackstation_host.disk_busy_percent","op":"gte","value":80}]],"actions":{"caps":{"transcodecpu":2},"hold_maintenance":false,"notify":false,"severity":"warning"}}}

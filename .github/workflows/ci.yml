@@ -1,0 +1,40 @@
+name: Continuous integration
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Credential and runtime file hygiene
+        run: python scripts/check_public_release.py
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Python compilation and backend regression tests
+        run: |
+          python -m compileall -q -x '/\.venv/' .
+          python -m unittest discover -s tests -p 'test_*.py'
+      - name: Browser-side regression scripts
+        run: |
+          for test in tests/test_*.js; do node "$test"; done
+      - name: Installer syntax checks
+        run: |
+          for script in install.sh upgrade.sh enable-https.sh; do bash -n "$script"; done
+      - name: Build release archive
+        run: python scripts/build_release.py
+

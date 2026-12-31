@@ -1,0 +1,27 @@
+# Control access: what permissions actually mean
+A successful integration connection test demonstrates read access or reachability. It does not establish that a particular API mutation works.
+
+| Mode | What Governarr does |
+|---|---|
+| Read-only | Observes and recommends; saving schedules and running an evaluation will not change Tdarr. |
+| Manual control | Sends a single, independently verified authorized worker adjustment when you explicitly apply a saved schedule, or executes an eligible, individually approved maintenance action. |
+| Automatic control | Evaluates saved schedules and enabled policies at each telemetry poll, applies one verified eligible worker step at a time, subject to workload safeguards, cooldown and confirmations. SAB maintenance can be authorized separately after a verified real manual action. |
+
+## Enable Tdarr control from the GUI
+1. In Integrations, save Tdarr's API URL (normally port 8266, not the UI port 8265), API key, and the exact target node name. Test the connection. Keep Tdarr's own library/worker scheduling compatible; an external worker edit is not the same as starting a job in a disabled library.
+2. Go to **Control access**. Choose CPU transcode, and click **Read current worker limit**. This only reads the current node.
+3. Review the node and numerical change. Click **Verify actual change**, review the proposed decrease and enter the primary administrator password in the confirmation dialog. This deliberately decreases the selected worker limit by one, checks the live result, and records proof only on successful readback. The prior limit is not automatically restored. Use an appropriate test node, and never interrupt essential workloads. No source file is removed.
+4. Choose **Automatic control**, and check **Allow automatic increases** if you want the overnight 2→4 increase. Otherwise select Manual or Read-only. Select any other maintenance scopes you want to change, then click **Review & apply** in the pending changes bar. Check every change and enter the administrator password once. Nothing applies until this succeeds; the server rejects stale or invalid batches in full. CPU proof is required before general worker control. For GPU and health worker types, repeat the verification independently. Put automatic mode into Manual before verifying another type. If a limit is zero, use Tdarr itself to set a nonzero test limit first.
+5. In Automation, save the desired weekly schedule, then Apply saved schedule now. Manual mode performs one step for the worker type selected in Weekly preview; automatic mode requests a fresh full evaluation. It can take multiple polls/cooldowns to converge, not just one click.
+6. Confirm observed current workers and effective target in the Control access tab. The automation schedule is a ceiling, not a guarantee of maximum workers. Emergency pause, storage/network pressure, imports, missing/stale telemetry, external edits, a paused node, unverified readback and increases disabled can all block changes. To clear a latched ambiguous write, inspect Tdarr, return to manual/read-only, and explicitly verify again.
+
+The ordinary poll interval is controlled by POLL_SECONDS (see your .env; the live evaluation shows its actual interval). A queued forced evaluation waits for an active poll rather than colliding with it. Automatic mode uses repeated observations and the configured cooldown; no blind retries of ambiguous writes. Changes made directly in Tdarr may be treated as manual overrides. Proof is bound to the saved endpoint, credential, target node and worker type; changing those invalidates it. GUI grants are for a **single selected node**. Multi-node fleet control remains independently verified using the existing advanced bootstrap contract; the GUI does not silently grant the fleet write privilege.
+
+## Maintenance
+- Sonarr/Radarr/Lidarr: grant manual failed-queue removal individually. Only eligible terminal failures, with fresh evidence and no file deletion, blocklisting or active download removal. Review in Action Center and confirm each allowed action.
+- SABnzbd: individually authorize completed-history archival and warning clearance. Automatic mode is only available after one successful verified real manual action of that same type. Existing age, evidence and archive rules remain enforced.
+- All other community integrations are monitoring-only. Unsupported operations use manual instructions; there is no generic arbitrary API write facility.
+- Permission selections are drafts until you review and authorize them together. The password is not stored in the page, and the prompt sends it only with the selected batch. A failed request leaves the draft available for correction; refresh status and review again if permissions or integrations changed elsewhere. Read-only tests never ask for a password.
+- Revoke all turns off guided control immediately after confirmation, without a password so emergency revocation stays available. Revocation discards unsaved selections. Integration editing is conservatively locked while automatic worker or maintenance grants are active. Revoke grants before an upgrade. Emergency pause blocks new mutations; it cannot undo an already-sent command.
+
+The older .env verification flags in README/AUTOMATION apply to legacy or advanced fleet installations, not to normal selected-node guided control. They cannot override guided deny state once it has been created. A first guided change takes precedence over legacy grants.
