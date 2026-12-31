@@ -41,24 +41,16 @@ your own installation.
 
 ## Screenshots
 
-UI previews use synthetic demonstration data only. They are not connected to a
-real media server and do not show real credentials, titles, or infrastructure.
+### Secure sign-in
 
-### Overview
+![Governarr secure sign-in screen](docs/screenshots/login.jpg)
 
-![Governarr overview with synthetic telemetry](docs/screenshots/overview.png)
+The sign-in screenshot shows the real interface with all credential fields blank.
+Overview and application monitoring screenshots will be added after they have been
+reviewed for private infrastructure information.
 
-### Application monitoring
-
-![Governarr application cards using synthetic data](docs/screenshots/applications.png)
-
-### Sign-in
-
-![Governarr sign-in screen](docs/screenshots/login.png)
-
-The gallery can be regenerated with the local documentation fixture and the
-repository's **Documentation screenshots** workflow. No live integrations are
-used to create these images.
+A local documentation fixture is provided in [docs/demo_server.py](docs/demo_server.py)
+for generating synthetic telemetry previews without connecting to real services.
 
 ## Quick start — Unraid
 
