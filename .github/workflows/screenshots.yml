@@ -40,7 +40,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/preview/node_modules" node docs/capture_screenshots.cjs
           python scripts/check_public_release.py
       - name: Store screenshot artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: governarr-screenshots
           path: docs/screenshots/*.png
